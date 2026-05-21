@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Social Media Autopilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07071a;--bg2:#0e0e20;--bg3:#15152a;
+  --sur:rgba(255,255,255,0.04);--sur2:rgba(255,255,255,0.08);
+  --bdr:rgba(255,255,255,0.08);--bdr2:rgba(255,255,255,0.16);
+  --tx:#f0f0ff;--tx2:#8888aa;
+  --ac:#6c63ff;--ac2:#a855f7;--ac3:#06b6d4;
+  --grn:#10b981;--red:#f43f5e;--amb:#f59e0b;--blu:#3b82f6;
+  --glow:rgba(108,99,255,.28);
+  --r:14px;--rsm:8px;--rlg:20px;
+  --fd:'Syne',sans-serif;--fb:'DM Sans',sans-serif;
+  --sb:258px;--nav:64px;
+}
+[data-theme=light]{
+  --bg:#f0f0ff;--bg2:#e5e5f8;--bg3:#fff;
+  --sur:rgba(0,0,0,0.04);--sur2:rgba(0,0,0,0.08);
+  --bdr:rgba(0,0,0,0.09);--bdr2:rgba(0,0,0,0.18);
+  --tx:#0d0d1a;--tx2:#555577;--glow:rgba(108,99,255,.15);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--tx);line-height:1.6;overflow-x:hidden;transition:background .3s,color .3s}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--ac);border-radius:2px}
+h1,h2,h3,h4{font-family:var(--fd);font-weight:700;line-height:1.15}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{cursor:pointer;font-family:var(--fb)}
+input,textarea{cursor:text}
+
+/* PAGES */
+.page{display:none;min-height:100vh}.page.active{display:block}
+
+/* NAV */
+.pub-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav);padding:0 32px;display:flex;align-items:center;justify-content:space-between;background:rgba(7,7,26,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);transition:all .3s}
+[data-theme=light] .pub-nav{background:rgba(240,240,255,.92)}
+.pub-nav.scrolled{box-shadow:0 4px 24px rgba(0,0,0,.25)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:800;font-size:18px}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--ac),var(--ac2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{color:var(--tx2);font-size:14px;font-weight:500;transition:color .2s}.nav-links a:hover{color:var(--tx)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 22px;border-radius:50px;font-size:14px;font-weight:500;transition:all .2s;border:none;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;box-shadow:0 0 18px var(--glow)}.btn-primary:hover{transform:translateY(-1px);box-shadow:0 0 28px var(--glow),0 6px 18px rgba(0,0,0,.3)}.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-ghost{background:transparent;color:var(--tx2);border:1px solid var(--bdr2)}.btn-ghost:hover{background:var(--sur2);color:var(--tx)}
+.btn-outline{background:transparent;color:var(--tx);border:1px solid var(--bdr2)}.btn-outline:hover{background:var(--sur2)}
+.btn-danger{background:rgba(244,63,94,.1);color:var(--red);border:1px solid rgba(244,63,94,.2)}.btn-danger:hover{background:rgba(244,63,94,.2)}
+.btn-success{background:rgba(16,185,129,.1);color:var(--grn);border:1px solid rgba(16,185,129,.2)}
+.btn-lg{padding:13px 30px;font-size:16px}.btn-sm{padding:6px 14px;font-size:12px;border-radius:20px}
+.btn-icon{width:36px;height:36px;padding:0;border-radius:50%;background:var(--sur);border:1px solid var(--bdr);color:var(--tx2);cursor:pointer}.btn-icon:hover{background:var(--sur2);color:var(--tx)}
+.theme-btn{background:var(--sur);border:1px solid var(--bdr);color:var(--tx);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:all .2s}.theme-btn:hover{background:var(--sur2)}
+
+/* FORMS */
+.fg{margin-bottom:16px}
+.fl{font-size:12px;font-weight:600;display:block;margin-bottom:6px;color:var(--tx2)}
+.fi{width:100%;background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rsm);padding:10px 13px;font-size:14px;color:var(--tx);outline:none;transition:border-color .2s}
+.fi:focus{border-color:var(--ac)}.fi::placeholder{color:var(--tx2)}.fi:disabled{opacity:.5;cursor:not-allowed}
+textarea.fi{resize:vertical;min-height:80px}
+select.fi{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%238888aa' d='M5 6L0 0h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:var(--nav);position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbF 8s ease-in-out infinite alternate}
+.o1{width:500px;height:500px;background:rgba(108,99,255,.18);top:-100px;left:-100px}
+.o2{width:400px;height:400px;background:rgba(168,85,247,.14);bottom:-50px;right:-50px;animation-delay:-3s}
+.o3{width:250px;height:250px;background:rgba(6,182,212,.1);top:50%;left:62%;animation-delay:-5s}
+@keyframes orbF{0%{transform:translate(0,0) scale(1)}100%{transform:translate(30px,20px) scale(1.05)}}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(108,99,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(108,99,255,.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at 50% 50%,black 40%,transparent 80%)}
+.hero-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:100px 24px 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hbadge{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.3);border-radius:50px;font-size:11px;font-weight:600;color:#a5b4fc;margin-bottom:20px}
+.bdot{width:6px;height:6px;background:var(--ac3);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+.htitle{font-size:clamp(36px,5vw,62px);font-weight:800;letter-spacing:-2px;margin-bottom:16px;line-height:1.08}
+.gt{background:linear-gradient(135deg,var(--ac),var(--ac2),var(--ac3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hsub{font-size:17px;color:var(--tx2);line-height:1.75;margin-bottom:30px;max-width:500px}
+.hacts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.trust{display:flex;align-items:center;gap:12px}
+.tavs{display:flex}
+.tav{width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);background:linear-gradient(135deg,var(--ac),var(--ac2));display:flex;align-items:center;justify-content:center;font-size:13px;margin-left:-8px}
+.tav:first-child{margin-left:0}
+.ttxt{font-size:13px;color:var(--tx2)}.ttxt strong{color:var(--tx)}
+
+/* Dashboard preview */
+.dprev{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--rlg);overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.dbar{background:var(--bg3);padding:10px 14px;display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--bdr)}
+.ddot{width:9px;height:9px;border-radius:50%}
+.durl{flex:1;background:var(--sur);border-radius:5px;padding:3px 10px;font-size:11px;color:var(--tx2);text-align:center;margin:0 8px}
+.dbody{padding:16px}
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.dstat{background:var(--sur);border:1px solid var(--bdr);border-radius:10px;padding:9px}
+.dsl{font-size:9px;color:var(--tx2)}.dsv{font-family:var(--fd);font-size:19px;font-weight:700}.dsc{font-size:9px;color:var(--grn)}
+.dai{background:linear-gradient(135deg,rgba(108,99,255,.1),rgba(168,85,247,.08));border:1px solid rgba(108,99,255,.25);border-radius:10px;padding:11px;margin-bottom:10px}
+.dail{font-size:10px;color:#a5b4fc;font-weight:600;margin-bottom:5px}
+.dait{font-size:11px;color:var(--tx2)}
+.typ{display:inline;border-right:2px solid var(--ac);animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.dchips{display:flex;flex-wrap:wrap;gap:5px}
+.dchip{display:flex;align-items:center;gap:4px;padding:4px 8px;background:var(--sur);border:1px solid var(--bdr);border-radius:20px;font-size:10px;font-weight:500}
+.pdot{width:5px;height:5px;border-radius:50%}
+
+/* AUTH */
+.auth-pg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px 40px}
+.auth-card{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--rlg);padding:36px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.atitle{font-size:22px;font-weight:800;margin-bottom:5px;text-align:center}
+.asub{font-size:13px;color:var(--tx2);text-align:center;margin-bottom:24px}
+.aftr{text-align:center;margin-top:16px;font-size:13px;color:var(--tx2)}
+.aftr a{color:var(--ac);cursor:pointer}.aftr a:hover{text-decoration:underline}
+.aerr{font-size:13px;color:var(--red);background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.2);border-radius:8px;padding:10px 13px;margin-bottom:14px;display:none}
+.sdots{display:flex;gap:6px;margin-bottom:20px}
+.sdot{height:3px;flex:1;background:var(--bdr);border-radius:2px;transition:background .3s}
+.sdot.done,.sdot.active{background:var(--ac)}.sdot.done{opacity:.65}
+
+/* APP SHELL */
+.shell{display:grid;grid-template-columns:var(--sb) 1fr;min-height:100vh}
+.sidebar{background:var(--bg2);border-right:1px solid var(--bdr);position:fixed;left:0;top:0;bottom:0;width:var(--sb);display:flex;flex-direction:column;z-index:50;transition:transform .3s}
+.sb-head{padding:18px 20px;border-bottom:1px solid var(--bdr)}
+.sb-nav{flex:1;padding:10px 0;overflow-y:auto}
+.sni{display:flex;align-items:center;gap:11px;padding:10px 18px;color:var(--tx2);font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;border-right:2px solid transparent}
+.sni:hover{background:var(--sur);color:var(--tx)}
+.sni.active{background:rgba(108,99,255,.1);color:var(--ac);border-right-color:var(--ac)}
+.sni .ic{font-size:17px;flex-shrink:0;width:22px;text-align:center}
+.sni .nb{margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:20px}
+.sb-foot{padding:14px;border-top:1px solid var(--bdr)}
+.susr{display:flex;align-items:center;gap:10px}
+.uav{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.unm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upl{font-size:10px;color:var(--ac);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.main{margin-left:var(--sb);flex:1}
+.topbar{height:var(--nav);background:var(--bg2);border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;padding:0 26px;position:sticky;top:0;z-index:40}
+.tbt{font-family:var(--fd);font-size:17px;font-weight:700}
+.tbr{display:flex;align-items:center;gap:10px}
+.nbtn{position:relative}
+.nbadge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:9px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;display:none}
+.pc{padding:26px}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r);transition:border-color .2s}
+.card:hover{border-color:var(--bdr2)}.cp{padding:20px}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.ct{font-family:var(--fd);font-size:15px;font-weight:700}
+
+/* STATS */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px}
+.sc{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r);padding:18px;transition:all .22s}
+.sc:hover{transform:translateY(-2px);border-color:var(--bdr2)}
+.sico{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:12px}
+.bpu{background:rgba(108,99,255,.15)}.bpc{background:rgba(6,182,212,.15)}.bpg{background:rgba(16,185,129,.15)}.bpa{background:rgba(245,158,11,.15)}.bpr{background:rgba(244,63,94,.15)}
+.sv{font-family:var(--fd);font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1}
+.sl{font-size:12px;color:var(--tx2);margin:4px 0 8px}
+.sd{font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px;display:inline-flex;align-items:center;gap:3px}
+.du{background:rgba(16,185,129,.1);color:var(--grn)}.dd{background:rgba(244,63,94,.1);color:var(--red)}.dn{background:var(--sur);color:var(--tx2)}
+.spark{height:34px;display:flex;align-items:flex-end;gap:2px;margin-top:12px}
+.spb{flex:1;border-radius:2px 2px 0 0;background:var(--ac);opacity:.3;transition:opacity .2s}
+.spb.hi{opacity:1}.sc:hover .spb{opacity:.5}.sc:hover .spb.hi{opacity:1}
+
+/* ACCOUNT CARDS */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.acard{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r);padding:18px;transition:all .22s;position:relative;overflow:hidden}
+.acard:hover{transform:translateY(-3px);border-color:var(--bdr2)}
+.ach{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.aci{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--sur)}
+.acst{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
+.stado{width:7px;height:7px;border-radius:50%}
+.sda{background:var(--grn);box-shadow:0 0 5px var(--grn)}.sde{background:var(--amb)}.sdr{background:var(--red)}
+.acn{font-family:var(--fd);font-size:16px;font-weight:700;margin-bottom:2px}
+.ach2{font-size:12px;color:var(--tx2)}
+.acstats{display:flex;gap:14px;padding:10px 0;border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);margin:12px 0}
+.acsv{font-family:var(--fd);font-size:14px;font-weight:700}
+.acsk{font-size:10px;color:var(--tx2)}
+.acacts{display:flex;gap:5px}
+
+/* CONNECT GRID */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.ccard{background:var(--bg3);border:2px solid var(--bdr);border-radius:var(--r);padding:22px;text-align:center;transition:all .22s;cursor:pointer}
+.ccard:hover{border-color:var(--bdr2);transform:translateY(-2px)}
+.ccard.conn{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.04)}
+.cci{font-size:38px;margin-bottom:10px}
+.ccn{font-family:var(--fd);font-size:16px;font-weight:700;margin-bottom:5px}
+.ccd{font-size:12px;color:var(--tx2);margin-bottom:14px;line-height:1.5}
+
+/* AI CONSOLE */
+.aic{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--rlg);overflow:hidden}
+.aich{background:var(--bg2);padding:12px 18px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--bdr)}
+.aiwds{display:flex;gap:5px}
+.aiwd{width:10px;height:10px;border-radius:50%}
+.aitb{font-size:12px;color:var(--tx2);font-weight:600;flex:1;text-align:center}
+.aibadge{font-size:10px;padding:3px 9px;background:linear-gradient(135deg,var(--ac),var(--ac2));border-radius:10px;color:#fff;font-weight:700}
+.aicb{padding:18px}
+.aiegs{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.aieg{display:flex;align-items:center;gap:9px;padding:10px 13px;background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rsm);font-size:13px;color:var(--tx2);cursor:pointer;transition:all .2s}
+.aieg:hover,.aieg.active{border-color:var(--ac);background:rgba(108,99,255,.07);color:var(--tx)}
+.arow{background:var(--sur);border:1px solid var(--bdr2);border-radius:11px;padding:11px 13px;display:flex;gap:9px;align-items:flex-end;transition:border-color .2s;margin-top:12px}
+.arow:focus-within{border-color:var(--ac)}
+.ata{flex:1;background:none;border:none;color:var(--tx);font-family:var(--fb);font-size:14px;resize:none;outline:none;min-height:34px;max-height:110px}
+.ata::placeholder{color:var(--tx2)}
+.asnd{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--ac),var(--ac2));border:none;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .2s}
+.asnd:hover{transform:scale(1.08)}.asnd:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.pltog{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pt{display:flex;align-items:center;gap:5px;padding:5px 11px;border:1px solid var(--bdr);border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;background:var(--sur);color:var(--tx2)}
+.pt.on{border-color:var(--ac);background:rgba(108,99,255,.1);color:var(--tx)}
+
+/* AI STEPS */
+.asteps{display:flex;flex-direction:column;gap:9px}
+.astep{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r);padding:14px;transition:all .22s}
+.astep.done{border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.04)}
+.astep.run{border-color:rgba(108,99,255,.4);background:rgba(108,99,255,.06)}
+.asph{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.aspn{width:22px;height:22px;border-radius:50%;background:var(--sur2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.astep.done .aspn{background:var(--grn);color:#fff}
+.astep.run .aspn{background:var(--ac);color:#fff;animation:spP 1.2s ease-in-out infinite}
+@keyframes spP{0%,100%{box-shadow:0 0 0 0 rgba(108,99,255,.4)}50%{box-shadow:0 0 0 6px rgba(108,99,255,0)}}
+.aspname{font-size:13px;font-weight:600}
+.aspst{margin-left:auto;font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px}
+.sd2{background:rgba(16,185,129,.1);color:var(--grn)}.sr{background:rgba(108,99,255,.1);color:var(--ac);animation:srP 1.5s infinite}.sp{background:var(--sur);color:var(--tx2)}
+@keyframes srP{0%,100%{opacity:1}50%{opacity:.5}}
+.aspb{font-size:12px;color:var(--tx2);padding-left:31px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.tag{background:rgba(108,99,255,.12);color:#a5b4fc;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:500}
+
+/* GENERATED RESULTS */
+.gres{display:flex;flex-direction:column;gap:12px}
+.gcard{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r);padding:16px}
+.gch{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.gpl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.gacts{display:flex;gap:6px}
+.gvar{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rsm);padding:12px;margin-bottom:7px;cursor:pointer;transition:all .2s}
+.gvar:hover{border-color:var(--ac)}.gvar.sel{border-color:var(--ac);background:rgba(108,99,255,.06)}
+.ghook{font-size:11px;color:var(--ac);font-weight:600;margin-bottom:4px}
+.gcap{font-size:12px;line-height:1.55;margin-bottom:8px}
+.gtm{font-size:11px;color:var(--tx2)}
+
+/* CALENDAR */
+.calw{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--rlg);overflow:hidden}
+.calh{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bdr)}
+.calt{font-family:var(--fd);font-size:17px;font-weight:700}
+.calvt{display:flex;gap:4px}
+.caltab{padding:5px 13px;border-radius:20px;font-size:12px;cursor:pointer;background:transparent;border:none;color:var(--tx2);font-family:var(--fb);transition:all .2s}.caltab.active{background:var(--ac);color:#fff}
+.caln{display:flex;gap:5px}
+.calnb{width:30px;height:30px;border:1px solid var(--bdr);background:var(--sur);color:var(--tx);border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .2s;font-family:var(--fb)}.calnb:hover{background:var(--sur2)}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr)}
+.caldn{padding:9px;text-align:center;font-size:10px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--bdr)}
+.calc{border-right:1px solid var(--bdr);border-bottom:1px solid var(--bdr);min-height:90px;padding:7px;cursor:pointer;transition:background .2s}.calc:hover{background:var(--sur)}
+.calc:nth-child(7n){border-right:none}.calc.om{opacity:.3}.calc.td{background:rgba(108,99,255,.06)}
+.caldate{font-size:11px;font-weight:600;margin-bottom:4px}
+.calc.td .caldate{background:var(--ac);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px}
+.calpost{font-size:9px;font-weight:500;border-radius:3px;padding:2px 4px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-ig{background:rgba(225,48,108,.18);color:#f06292}.cp-fb{background:rgba(24,119,242,.18);color:#64b5f6}.cp-tt{background:rgba(105,201,208,.18);color:#80deea}.cp-yt{background:rgba(255,0,0,.12);color:#ef9a9a}
+.calf{padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--bdr)}
+.calfli{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--tx2)}
+.legd{width:7px;height:7px;border-radius:2px}
+
+/* POSTS LIST */
+.plist{display:flex;flex-direction:column;gap:7px}
+.pitem{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r);padding:12px 16px;display:flex;align-items:center;gap:12px;transition:all .2s}
+.pitem:hover{border-color:var(--bdr2)}
+.piico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;background:var(--sur)}
+.picnt{flex:1;min-width:0}
+.picap{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:3px}
+.pimeta{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--tx2)}
+.pist{padding:3px 8px;border-radius:20px;font-size:10px;font-weight:600;flex-shrink:0}
+.ps-scheduled{background:rgba(59,130,246,.1);color:var(--blu)}.ps-published{background:rgba(16,185,129,.1);color:var(--grn)}.ps-draft{background:var(--sur2);color:var(--tx2)}.ps-failed{background:rgba(244,63,94,.1);color:var(--red)}.ps-publishing{background:rgba(245,158,11,.1);color:var(--amb)}
+.piacts{display:flex;gap:3px;flex-shrink:0}
+
+/* PRICING */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.prc{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--rlg);padding:26px;position:relative;transition:all .22s}.prc:hover{transform:translateY(-3px)}
+.prc.feat{background:linear-gradient(135deg,rgba(108,99,255,.1),rgba(168,85,247,.06));border-color:rgba(108,99,255,.4);box-shadow:0 0 28px rgba(108,99,255,.1)}
+.pbadge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-size:10px;font-weight:700;padding:3px 13px;border-radius:20px;white-space:nowrap;letter-spacing:.05em;text-transform:uppercase}
+.pplan{font-size:11px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+.pprice{font-family:var(--fd);font-size:42px;font-weight:800;letter-spacing:-2px;line-height:1;margin-bottom:3px}
+.pprice span{font-size:16px;font-weight:400;color:var(--tx2)}
+.pper{font-size:12px;color:var(--tx2);margin-bottom:18px}
+.pdiv{border:none;border-top:1px solid var(--bdr);margin:14px 0}
+.pfeats{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.pfeat{display:flex;align-items:flex-start;gap:7px;font-size:13px;color:var(--tx2)}
+.fy{color:var(--grn)}.fn{opacity:.3}
+
+/* SETTINGS */
+.stsecs{display:flex;flex-direction:column;gap:18px}
+.stsec{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden}
+.stsech{padding:16px 20px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between}
+.stsect{font-family:var(--fd);font-size:14px;font-weight:700}
+.stsecb{padding:20px}
+
+/* NOTIFICATIONS PANEL */
+.npanel{position:fixed;top:var(--nav);right:0;width:340px;height:calc(100vh - var(--nav));background:var(--bg2);border-left:1px solid var(--bdr);z-index:60;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.npanel.open{transform:translateX(0)}
+.nphead{padding:16px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between}
+.nptitle{font-family:var(--fd);font-weight:700;font-size:15px}
+.nlist{flex:1;overflow-y:auto;padding:7px}
+.nitem{display:flex;align-items:flex-start;gap:9px;padding:11px;border-radius:var(--rsm);cursor:pointer;transition:background .2s;margin-bottom:3px}
+.nitem:hover{background:var(--sur)}.nitem.unrd{background:rgba(108,99,255,.06)}
+.nav2{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ntit{font-size:12px;font-weight:600;margin-bottom:2px}
+.nmsg{font-size:11px;color:var(--tx2);line-height:1.4}
+.ntim{font-size:10px;color:var(--tx2);margin-top:3px}
+
+/* MODAL */
+.moverlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+.moverlay.open{opacity:1;pointer-events:all}
+.mbox{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--rlg);padding:30px;width:100%;max-width:480px;transform:translateY(14px);transition:transform .25s;position:relative;max-height:90vh;overflow-y:auto}
+.moverlay.open .mbox{transform:translateY(0)}
+.mtitle{font-family:var(--fd);font-size:20px;font-weight:800;margin-bottom:5px}
+.msub{font-size:13px;color:var(--tx2);margin-bottom:22px}
+.mclose{position:absolute;top:14px;right:14px;background:var(--sur);border:1px solid var(--bdr);color:var(--tx2);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;transition:all .2s}
+.mclose:hover{background:var(--sur2);color:var(--tx)}
+.macts{display:flex;gap:8px;margin-top:22px}
+
+/* TOAST */
+#toastc{position:fixed;bottom:22px;right:22px;z-index:9999;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.toast{background:var(--bg3);border:1px solid var(--bdr);border-radius:11px;padding:11px 16px;font-size:13px;display:flex;align-items:center;gap:9px;box-shadow:0 6px 24px rgba(0,0,0,.35);transform:translateX(70px);opacity:0;transition:all .32s cubic-bezier(.34,1.56,.64,1);pointer-events:all;max-width:300px}
+.toast.show{transform:translateX(0);opacity:1}
+.toast.success{border-color:rgba(16,185,129,.3)}.toast.error{border-color:rgba(244,63,94,.3)}.toast.info{border-color:rgba(108,99,255,.3)}
+
+/* UPLOAD ZONE */
+.upz{border:2px dashed var(--bdr);border-radius:var(--r);padding:36px;text-align:center;cursor:pointer;transition:all .2s}
+.upz:hover,.upz.drag{border-color:var(--ac);background:rgba(108,99,255,.05)}
+.upzi{font-size:38px;margin-bottom:10px}.upzt{font-size:14px;color:var(--tx2)}.upzs{font-size:11px;color:var(--tx2);opacity:.6;margin-top:3px}
+
+/* MEDIA GRID */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}
+.mitem{border-radius:var(--rsm);overflow:hidden;border:1px solid var(--bdr);cursor:pointer;transition:all .2s;aspect-ratio:1;background:var(--sur);display:flex;align-items:center;justify-content:center;font-size:30px;position:relative}
+.mitem:hover{border-color:var(--ac)}
+.mitem img,.mitem video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.miovr{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;display:flex;align-items:center;justify-content:center;gap:7px;transition:opacity .2s}
+.mitem:hover .miovr{opacity:1}
+
+/* MISC */
+.empty{text-align:center;padding:50px 20px}
+.emico{font-size:50px;margin-bottom:14px;opacity:.5}
+.emtit{font-family:var(--fd);font-size:18px;font-weight:700;margin-bottom:7px}
+.emdes{font-size:13px;color:var(--tx2);max-width:300px;margin:0 auto 20px;line-height:1.6}
+.slbl{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--ac);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.slbl::before{content:'';display:block;width:16px;height:2px;background:var(--ac);border-radius:1px}
+.stitle{font-size:clamp(26px,3vw,42px);font-weight:800;letter-spacing:-1.5px;margin-bottom:10px}
+.ssub{font-size:15px;color:var(--tx2);max-width:500px;line-height:1.7}
+.mt4{margin-top:16px}.mt6{margin-top:24px}.mb4{margin-bottom:16px}.mb6{margin-bottom:24px}
+.tsm{font-size:13px}.txs{font-size:11px}.tmut{color:var(--tx2)}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.bac{background:rgba(108,99,255,.1);color:var(--ac)}.bgr{background:rgba(16,185,129,.1);color:var(--grn)}.bre{background:rgba(244,63,94,.1);color:var(--red)}
+.div{border:none;border-top:1px solid var(--bdr);margin:18px 0}
+.tcol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.trcol{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+#pb{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac3));width:0%;z-index:9999;transition:width .2s}
+.hburg{display:none;background:var(--sur);border:1px solid var(--bdr);color:var(--tx);width:34px;height:34px;border-radius:7px;align-items:center;justify-content:center;cursor:pointer;font-size:17px;flex-shrink:0}
+code{background:var(--sur);padding:1px 5px;border-radius:4px;font-size:12px}
+.ldg{display:flex;align-items:center;justify-content:center;gap:8px;padding:40px;color:var(--tx2);font-size:14px}
+.spin{width:18px;height:18px;border:2px solid var(--bdr);border-top-color:var(--ac);border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}.hburg{display:flex !important}
+  .hero-inner{grid-template-columns:1fr}.hvcol{display:none}.nav-links{display:none}
+  .npanel{width:100%}.tcol,.trcol{grid-template-columns:1fr}
+}
+@media(max-width:600px){.sgrid{grid-template-columns:1fr 1fr}.pgrid{grid-template-columns:1fr}.pc{padding:14px}}
+</style>
+</head>
+<body>
+<div id="pb"></div>
+<div id="toastc"></div>
+
+<!-- ═══ LANDING PAGE ═══ -->
+<div id="page-landing" class="page active">
+  <nav class="pub-nav" id="pubNav">
+    <div class="logo"><div class="logo-icon">⚡</div>AutoPilot AI</div>
+    <ul class="nav-links"><li><a href="#feat">Features</a></li><li><a href="#integ">Integrations</a></li><li><a href="#pricing">Pricing</a></li></ul>
+    <div class="nav-actions">
+      <button class="theme-btn" onclick="toggleTheme()" id="lthb">🌙</button>
+      <button class="btn btn-ghost" onclick="showPage('login')">Sign In</button>
+      <button class="btn btn-primary" onclick="showPage('register')">Start Free Trial</button>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="hero-bg"><div class="hgrid"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hbadge"><span class="bdot"></span>AI-Powered · Fully Autonomous · Multi-Platform</div>
+        <h1 class="htitle">Automate Your Entire<br><span class="gt">Social Media Strategy</span><br>with AI</h1>
+        <p class="hsub">Connect your accounts, tell the AI what to post, and let the platform find, create, schedule, and publish content automatically across all major social networks.</p>
+        <div class="hacts">
+          <button class="btn btn-primary btn-lg" onclick="showPage('register')">⚡ Start Free Trial</button>
+          <button class="btn btn-outline btn-lg" onclick="showPage('login')">Sign In</button>
+        </div>
+        <div class="trust">
+          <div class="tavs"><div class="tav">👤</div><div class="tav">👩</div><div class="tav">👨</div><div class="tav">🧑</div><div class="tav">👤</div></div>
+          <p class="ttxt"><strong>12,400+</strong> creators & brands automate with us</p>
+        </div>
+      </div>
+      <div class="hvcol">
+        <div class="dprev">
+          <div class="dbar"><span class="ddot" style="background:#f43f5e"></span><span class="ddot" style="background:#f59e0b"></span><span class="ddot" style="background:#10b981"></span><span class="durl">app.autopilotai.io/dashboard</span></div>
+          <div class="dbody">
+            <div class="dstats">
+              <div class="dstat"><div class="dsl">Followers</div><div class="dsv">48.3K</div><div class="dsc">↑ 12.4%</div></div>
+              <div class="dstat"><div class="dsl">Posts/mo</div><div class="dsv">127</div><div class="dsc">↑ 3× more</div></div>
+              <div class="dstat"><div class="dsl">Engagement</div><div class="dsv">6.8%</div><div class="dsc">↑ 2.1pts</div></div>
+            </div>
+            <div class="dai"><div class="dail">⚡ AI COMMAND CENTER</div><div class="dait">"Post 3 luxury lifestyle videos daily targeting entrepreneurs..."<span class="typ"> </span></div></div>
+            <div class="dchips">
+              <div class="dchip"><span class="pdot" style="background:#e1306c"></span><span style="color:#e1306c">Instagram · Live</span></div>
+              <div class="dchip"><span class="pdot" style="background:#1877f2"></span><span style="color:#1877f2">Facebook · Live</span></div>
+              <div class="dchip"><span class="pdot" style="background:#69c9d0"></span><span style="color:#69c9d0">TikTok · Live</span></div>
+              <div class="dchip"><span class="pdot" style="background:#ff0000"></span><span style="color:#ff0000">YouTube · Live</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="padding:70px 0;background:var(--bg2)" id="feat">
+    <div style="max-width:1180px;margin:0 auto;padding:0 24px">
+      <div class="slbl">Core Features</div><h2 class="stitle">Everything You Need</h2>
+      <div class="trcol mt4">
+        <div class="card cp"><div style="font-size:30px;margin-bottom:10px">🤖</div><h3 style="font-family:var(--fd);margin-bottom:7px;font-size:15px">AI Content Engine</h3><p class="tmut tsm" style="line-height:1.6">Tell the AI your niche. It researches trends, generates captions, hooks, hashtags, and creates platform-specific variations automatically.</p></div>
+        <div class="card cp"><div style="font-size:30px;margin-bottom:10px">📅</div><h3 style="font-family:var(--fd);margin-bottom:7px;font-size:15px">Smart Scheduler</h3><p class="tmut tsm" style="line-height:1.6">Visual calendar with best-time recommendations, queue management, and full timezone support for global audiences.</p></div>
+        <div class="card cp"><div style="font-size:30px;margin-bottom:10px">🔗</div><h3 style="font-family:var(--fd);margin-bottom:7px;font-size:15px">Real OAuth Connections</h3><p class="tmut tsm" style="line-height:1.6">Secure OAuth 2.0 with Instagram, Facebook, TikTok, and YouTube. Auto-refreshes tokens, retries failed posts.</p></div>
+        <div class="card cp"><div style="font-size:30px;margin-bottom:10px">📊</div><h3 style="font-family:var(--fd);margin-bottom:7px;font-size:15px">Growth Analytics</h3><p class="tmut tsm" style="line-height:1.6">Track followers, engagement, and views across all platforms. AI-powered recommendations to improve performance.</p></div>
+        <div class="card cp"><div style="font-size:30px;margin-bottom:10px">👥</div><h3 style="font-family:var(--fd);margin-bottom:7px;font-size:15px">Team Collaboration</h3><p class="tmut tsm" style="line-height:1.6">Invite team members with roles (Admin, Editor, Viewer). Shared workspaces and approval workflows for agencies.</p></div>
+        <div class="card cp"><div style="font-size:30px;margin-bottom:10px">💳</div><h3 style="font-family:var(--fd);margin-bottom:7px;font-size:15px">Stripe Billing</h3><p class="tmut tsm" style="line-height:1.6">Flexible subscription plans with monthly and yearly billing. Full Stripe integration with customer portal and webhooks.</p></div>
+      </div>
+    </div>
+  </section>
+  <section style="padding:70px 0" id="integ">
+    <div style="max-width:1180px;margin:0 auto;padding:0 24px;text-align:center">
+      <div class="slbl" style="justify-content:center">Integrations</div><h2 class="stitle">Connect All Your Platforms</h2>
+      <p class="ssub" style="margin:0 auto 36px">Real OAuth connections. Demo mode works instantly — add API keys to go live.</p>
+      <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap">
+        <div style="background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r);padding:22px 28px;text-align:center;width:130px"><div style="font-size:34px;margin-bottom:7px">📸</div><div style="font-weight:700;font-family:var(--fd);font-size:15px">Instagram</div><div style="font-size:10px;color:var(--tx2);margin-top:3px">Meta Graph API</div></div>
+        <div style="background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r);padding:22px 28px;text-align:center;width:130px"><div style="font-size:34px;margin-bottom:7px">📘</div><div style="font-weight:700;font-family:var(--fd);font-size:15px">Facebook</div><div style="font-size:10px;color:var(--tx2);margin-top:3px">Meta Pages API</div></div>
+        <div style="background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r);padding:22px 28px;text-align:center;width:130px"><div style="font-size:34px;margin-bottom:7px">🎵</div><div style="font-weight:700;font-family:var(--fd);font-size:15px">TikTok</div><div style="font-size:10px;color:var(--tx2);margin-top:3px">TikTok for Dev</div></div>
+        <div style="background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r);padding:22px 28px;text-align:center;width:130px"><div style="font-size:34px;margin-bottom:7px">▶️</div><div style="font-weight:700;font-family:var(--fd);font-size:15px">YouTube</div><div style="font-size:10px;color:var(--tx2);margin-top:3px">YouTube Data API</div></div>
+      </div>
+    </div>
+  </section>
+  <section style="padding:70px 0;background:var(--bg2)" id="pricing">
+    <div style="max-width:1180px;margin:0 auto;padding:0 24px">
+      <div style="text-align:center;margin-bottom:36px"><div class="slbl" style="justify-content:center">Pricing</div><h2 class="stitle">Simple, Transparent Pricing</h2></div>
+      <div class="pgrid">
+        <div class="prc"><div class="pplan">Starter</div><div class="pprice">$29<span>/mo</span></div><div class="pper">3 social accounts</div><hr class="pdiv"><ul class="pfeats"><li class="pfeat"><span class="fy">✓</span>3 accounts</li><li class="pfeat"><span class="fy">✓</span>30 AI posts/mo</li><li class="pfeat"><span class="fy">✓</span>Basic analytics</li><li class="pfeat"><span class="fn">✗</span><span style="opacity:.4">Teams</span></li></ul><button class="btn btn-outline" style="width:100%" onclick="showPage('register')">Start Free Trial</button></div>
+        <div class="prc feat"><div class="pbadge">Most Popular</div><div class="pplan">Pro</div><div class="pprice">$79<span>/mo</span></div><div class="pper">10 social accounts</div><hr class="pdiv"><ul class="pfeats"><li class="pfeat"><span class="fy">✓</span>10 accounts</li><li class="pfeat"><span class="fy">✓</span>Unlimited AI posts</li><li class="pfeat"><span class="fy">✓</span>Advanced analytics</li><li class="pfeat"><span class="fy">✓</span>3 team members</li></ul><button class="btn btn-primary" style="width:100%" onclick="showPage('register')">Start Free Trial</button></div>
+        <div class="prc"><div class="pplan">Agency</div><div class="pprice">$199<span>/mo</span></div><div class="pper">Unlimited accounts</div><hr class="pdiv"><ul class="pfeats"><li class="pfeat"><span class="fy">✓</span>Unlimited accounts</li><li class="pfeat"><span class="fy">✓</span>White-label reports</li><li class="pfeat"><span class="fy">✓</span>Client workspaces</li><li class="pfeat"><span class="fy">✓</span>15 team members</li></ul><button class="btn btn-outline" style="width:100%" onclick="showPage('register')">Start Free Trial</button></div>
+        <div class="prc"><div class="pplan">Enterprise</div><div class="pprice" style="font-size:30px">Custom</div><div class="pper">Unlimited everything</div><hr class="pdiv"><ul class="pfeats"><li class="pfeat"><span class="fy">✓</span>Everything in Agency</li><li class="pfeat"><span class="fy">✓</span>Dedicated AI model</li><li class="pfeat"><span class="fy">✓</span>SSO / SAML</li><li class="pfeat"><span class="fy">✓</span>99.99% SLA</li></ul><button class="btn btn-outline" style="width:100%" onclick="toast('📧 Sales team notified!','info')">Contact Sales</button></div>
+      </div>
+    </div>
+  </section>
+  <section style="padding:90px 24px;text-align:center;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(108,99,255,.15),transparent 70%)"></div>
+    <div style="position:relative"><h2 class="stitle">Ready to Automate Your<br><span class="gt">Social Media Growth?</span></h2><p class="ssub" style="margin:14px auto 32px">No credit card required. 14-day free trial on all plans.</p><button class="btn btn-primary btn-lg" onclick="showPage('register')">⚡ Start Automating for Free</button></div>
+  </section>
+  <footer style="background:var(--bg2);border-top:1px solid var(--bdr);padding:28px 24px;text-align:center">
+    <p class="tmut tsm">© 2026 AutoPilot AI &nbsp;·&nbsp; Built with Node.js + Express + SQLite + Claude AI<br>Add your API keys to <code>.env</code> to enable real social connections, AI generation, and billing.</p>
+  </footer>
+</div>
+
+<!-- ═══ LOGIN ═══ -->
+<div id="page-login" class="page">
+  <div class="auth-pg">
+    <div class="auth-card">
+      <div style="text-align:center;margin-bottom:22px"><div class="logo" style="justify-content:center"><div class="logo-icon">⚡</div>AutoPilot AI</div></div>
+      <h1 class="atitle">Welcome back</h1><p class="asub">Sign in to your account</p>
+      <div class="aerr" id="loginErr"></div>
+      <div class="fg"><label class="fl">Email</label><input type="email" id="lEmail" class="fi" placeholder="you@company.com" onkeypress="if(event.key==='Enter')doLogin()"></div>
+      <div class="fg"><label class="fl">Password</label><input type="password" id="lPwd" class="fi" placeholder="••••••••" onkeypress="if(event.key==='Enter')doLogin()"></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:4px" id="loginBtn" onclick="doLogin()">Sign In</button>
+      <p class="aftr">No account? <a onclick="showPage('register')">Create one free</a></p>
+      <p class="aftr" style="margin-top:4px"><a onclick="showPage('landing')">← Back to home</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ REGISTER ═══ -->
+<div id="page-register" class="page">
+  <div class="auth-pg">
+    <div class="auth-card">
+      <div style="text-align:center;margin-bottom:18px"><div class="logo" style="justify-content:center"><div class="logo-icon">⚡</div>AutoPilot AI</div></div>
+      <div class="sdots"><div class="sdot active" id="rsd1"></div><div class="sdot" id="rsd2"></div><div class="sdot" id="rsd3"></div></div>
+      <div class="aerr" id="regErr"></div>
+      <div id="rStep1">
+        <h1 class="atitle">Create account</h1><p class="asub">14-day free trial · No credit card required</p>
+        <div class="fg"><label class="fl">Full Name</label><input type="text" id="rName" class="fi" placeholder="John Doe"></div>
+        <div class="fg"><label class="fl">Email</label><input type="email" id="rEmail" class="fi" placeholder="you@company.com"></div>
+        <div class="fg"><label class="fl">Password</label><input type="password" id="rPwd" class="fi" placeholder="Min 8 characters" onkeypress="if(event.key==='Enter')doRegister()"></div>
+        <button class="btn btn-primary" style="width:100%" id="regBtn" onclick="doRegister()">Create Account →</button>
+        <p class="aftr">Already have an account? <a onclick="showPage('login')">Sign in</a></p>
+        <p class="aftr" style="margin-top:4px"><a onclick="showPage('landing')">← Back to home</a></p>
+      </div>
+      <div id="rStep2" style="display:none">
+        <h1 class="atitle">Brand setup</h1><p class="asub">Help the AI generate perfect content for you</p>
+        <div class="fg"><label class="fl">Brand / Niche</label><input type="text" id="rNiche" class="fi" placeholder="Luxury fashion, Tech startup, Fitness..."></div>
+        <div class="fg"><label class="fl">Target Audience</label><input type="text" id="rAud" class="fi" placeholder="Entrepreneurs 25–40, Fashion lovers..."></div>
+        <div class="fg"><label class="fl">Posting Goal</label><input type="text" id="rGoal" class="fi" placeholder="3 posts/day, grow to 100K followers..."></div>
+        <div style="display:flex;gap:8px"><button class="btn btn-ghost" style="flex:1" onclick="rStep(1)">← Back</button><button class="btn btn-primary" style="flex:2" onclick="saveBrand()">Continue →</button></div>
+      </div>
+      <div id="rStep3" style="display:none;text-align:center;padding:18px 0">
+        <div style="font-size:60px;margin-bottom:14px">🚀</div>
+        <h1 class="atitle">You're all set!</h1><p class="asub">Your AI autopilot is ready. Connect social accounts to start automating.</p>
+        <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="enterApp()">Go to Dashboard ⚡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ APP SHELL ═══ -->
+<div id="page-app" class="page">
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-head"><div class="logo"><div class="logo-icon">⚡</div>AutoPilot AI</div></div>
+      <nav class="sb-nav">
+        <div class="sni active" onclick="sv('dashboard')"><span class="ic">🏠</span>Dashboard</div>
+        <div class="sni" onclick="sv('accounts')"><span class="ic">🔗</span>Connect Accounts</div>
+        <div class="sni" onclick="sv('ai')"><span class="ic">⚡</span>AI Generator</div>
+        <div class="sni" onclick="sv('scheduler')"><span class="ic">📅</span>Scheduler</div>
+        <div class="sni" onclick="sv('posts')"><span class="ic">📝</span>Posts</div>
+        <div class="sni" onclick="sv('analytics')"><span class="ic">📊</span>Analytics</div>
+        <div class="sni" onclick="sv('media')"><span class="ic">🖼</span>Media Library</div>
+        <div class="sni" onclick="sv('billing')"><span class="ic">💳</span>Billing</div>
+        <div class="sni" onclick="sv('settings')"><span class="ic">⚙️</span>Settings</div>
+      </nav>
+      <div class="sb-foot">
+        <div class="susr">
+          <div class="uav" id="sbAv">👤</div>
+          <div style="flex:1;min-width:0"><div class="unm" id="sbNm">Loading...</div><div class="upl" id="sbPl">Free</div></div>
+          <button class="btn-icon" onclick="doLogout()" title="Logout" style="font-size:13px;flex-shrink:0">🚪</button>
+        </div>
+      </div>
+    </aside>
+    <div class="main">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:10px">
+          <button class="hburg" id="hburg" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+          <div class="tbt" id="tbt">Dashboard</div>
+        </div>
+        <div class="tbr">
+          <button class="theme-btn" onclick="toggleTheme()" id="athb">🌙</button>
+          <button class="btn-icon nbtn" onclick="toggleNotif()" title="Notifications" style="font-size:16px">🔔<span class="nbadge" id="nbadge">0</span></button>
+          <button class="btn btn-primary btn-sm" onclick="sv('ai')">⚡ Create</button>
+        </div>
+      </div>
+      <div class="pc" id="vc"><div class="ldg"><div class="spin"></div> Loading...</div></div>
+    </div>
+  </div>
+  <div class="npanel" id="npanel">
+    <div class="nphead"><div class="nptitle">Notifications</div><div style="display:flex;gap:7px"><button class="btn btn-sm btn-ghost" onclick="markRead()">Mark all read</button><button class="btn-icon" onclick="toggleNotif()" style="font-size:13px">✕</button></div></div>
+    <div class="nlist" id="nlist"><div class="ldg"><div class="spin"></div></div></div>
+  </div>
+</div>
+
+<!-- CREATE/EDIT POST MODAL -->
+<div class="moverlay" id="postModal">
+  <div class="mbox">
+    <button class="mclose" onclick="closeM('postModal')">✕</button>
+    <h2 class="mtitle" id="pmTitle">Create Post</h2><p class="msub">Manually create or schedule a post</p>
+    <input type="hidden" id="pmId">
+    <div class="tcol">
+      <div class="fg"><label class="fl">Platform</label><select class="fi" id="pmPlat" onchange="fillAccSel(this.value)"><option value="instagram">📸 Instagram</option><option value="facebook">📘 Facebook</option><option value="tiktok">🎵 TikTok</option><option value="youtube">▶️ YouTube</option></select></div>
+      <div class="fg"><label class="fl">Account</label><select class="fi" id="pmAcc"><option value="">— No account —</option></select></div>
+    </div>
+    <div class="fg"><label class="fl">Caption</label><textarea class="fi" id="pmCap" rows="4" placeholder="Write your caption..."></textarea></div>
+    <div class="fg"><label class="fl">Hashtags (comma separated)</label><input type="text" class="fi" id="pmTags" placeholder="#marketing, #business, #entrepreneur"></div>
+    <div class="fg"><label class="fl">Schedule Date & Time <span class="tmut" style="font-weight:400">(leave empty = draft)</span></label><input type="datetime-local" class="fi" id="pmSched"></div>
+    <div class="macts"><button class="btn btn-ghost" onclick="closeM('postModal')">Cancel</button><button class="btn btn-primary" id="pmSaveBtn" onclick="savePost()">Save Post</button></div>
+  </div>
+</div>
+
+<!-- SCHEDULE AI MODAL -->
+<div class="moverlay" id="schedModal">
+  <div class="mbox">
+    <button class="mclose" onclick="closeM('schedModal')">✕</button>
+    <h2 class="mtitle">Generate & Schedule</h2><p class="msub">Configure your automated content campaign</p>
+    <div class="tcol">
+      <div class="fg"><label class="fl">Posts Per Day</label><input type="number" class="fi" id="smPPD" value="3" min="1" max="10"></div>
+      <div class="fg"><label class="fl">Days to Schedule</label><input type="number" class="fi" id="smDays" value="7" min="1" max="30"></div>
+    </div>
+    <div class="fg"><label class="fl">Posting Times (comma separated)</label><input type="text" class="fi" id="smTimes" value="08:00, 12:00, 19:00"></div>
+    <div class="fg"><label class="fl">Start Date</label><input type="date" class="fi" id="smStart"></div>
+    <p style="font-size:12px;color:var(--tx2);margin-bottom:14px">💡 The AI generates unique variations for each platform and time slot.</p>
+    <div class="macts"><button class="btn btn-ghost" onclick="closeM('schedModal')">Cancel</button><button class="btn btn-primary" id="smBtn" onclick="scheduleNow()">🚀 Generate & Schedule</button></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const S={user:null,accounts:[],view:'dashboard',theme:'dark',aiPrompt:'',aiPlats:['instagram'],aiRes:null,notifs:[],calDate:new Date(),posts:[],postsFilter:''};
+
+/* API */
+async function api(method,path,body){
+  const o={method,headers:{'Content-Type':'application/json'},credentials:'same-origin'};
+  if(body&&method!=='GET')o.body=JSON.stringify(body);
+  const r=await fetch('/api'+path,o);
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||'Request failed');
+  return d;
+}
+
+/* TOAST */
+function toast(msg,type='info',dur=3400){
+  const ic={success:'✅',error:'❌',info:'ℹ️',warning:'⚠️'};
+  const el=document.createElement('div');
+  el.className='toast '+type;
+  el.innerHTML='<span>'+ic[type]+'</span><span>'+msg+'</span>';
+  document.getElementById('toastc').appendChild(el);
+  requestAnimationFrame(()=>el.classList.add('show'));
+  setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),400);},dur);
+}
+
+/* THEME */
+function toggleTheme(){
+  S.theme=S.theme==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',S.theme);
+  const ic=S.theme==='dark'?'🌙':'☀️';
+  ['lthb','athb'].forEach(id=>{const b=document.getElementById(id);if(b)b.textContent=ic;});
+  localStorage.setItem('theme',S.theme);
+}
+function initTheme(){
+  S.theme=localStorage.getItem('theme')||'dark';
+  document.documentElement.setAttribute('data-theme',S.theme);
+  const ic=S.theme==='dark'?'🌙':'☀️';
+  ['lthb','athb'].forEach(id=>{const b=document.getElementById(id);if(b)b.textContent=ic;});
+}
+
+/* PROGRESS */
+function setPB(w){document.getElementById('pb').style.width=w+'%';}
+window.addEventListener('scroll',()=>{const n=document.getElementById('pubNav');if(n)n.classList.toggle('scrolled',window.scrollY>10);});
+
+/* ROUTING */
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const p=document.getElementById('page-'+name);
+  if(p){p.classList.add('active');window.scrollTo(0,0);}
+}
+
+/* INIT */
+async function init(){
+  initTheme();
+  try{
+    const sess=await fetch('/api/session',{credentials:'same-origin'}).then(r=>r.json());
+    if(sess.loggedIn){S.user={id:sess.userId,name:sess.name,email:sess.email};await enterApp();}
+    else showPage('landing');
+  }catch{showPage('landing');}
+}
+
+/* AUTH */
+async function doLogin(){
+  const email=document.getElementById('lEmail').value.trim();
+  const pwd=document.getElementById('lPwd').value;
+  const err=document.getElementById('loginErr');
+  const btn=document.getElementById('loginBtn');
+  err.style.display='none';
+  if(!email||!pwd){err.textContent='Please fill in all fields.';err.style.display='block';return;}
+  btn.disabled=true;btn.textContent='Signing in...';
+  try{const d=await api('POST','/auth/login',{email,password:pwd});S.user=d.user;await enterApp();}
+  catch(e){err.textContent=e.message;err.style.display='block';}
+  btn.disabled=false;btn.textContent='Sign In';
+}
+
+async function doRegister(){
+  const name=document.getElementById('rName').value.trim();
+  const email=document.getElementById('rEmail').value.trim();
+  const pwd=document.getElementById('rPwd').value;
+  const err=document.getElementById('regErr');
+  const btn=document.getElementById('regBtn');
+  err.style.display='none';
+  if(!name||!email||!pwd){err.textContent='All fields required.';err.style.display='block';return;}
+  if(pwd.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}
+  btn.disabled=true;btn.textContent='Creating...';
+  try{const d=await api('POST','/auth/register',{name,email,password:pwd});S.user=d.user;rStep(2);}
+  catch(e){err.textContent=e.message;err.style.display='block';}
+  btn.disabled=false;btn.textContent='Create Account →';
+}
+
+async function saveBrand(){
+  const niche=document.getElementById('rNiche').value.trim();
+  const target_audience=document.getElementById('rAud').value.trim();
+  const posting_goal=document.getElementById('rGoal').value.trim();
+  if(niche)try{await api('PATCH','/me',{niche,target_audience,posting_goal});}catch{}
+  rStep(3);
+}
+
+function rStep(n){
+  for(let i=1;i<=3;i++){
+    const s=document.getElementById('rStep'+i);if(s)s.style.display=i===n?'block':'none';
+    const d=document.getElementById('rsd'+i);if(d){d.className='sdot';if(i<n)d.classList.add('done');if(i===n)d.classList.add('active');}
+  }
+}
+
+async function enterApp(){
+  showPage('app');
+  try{
+    const u=await api('GET','/me');S.user=u;
+    document.getElementById('sbNm').textContent=u.name;
+    document.getElementById('sbPl').textContent=(u.plan||'free').charAt(0).toUpperCase()+(u.plan||'free').slice(1);
+  }catch{}
+  await loadAccounts();await sv('dashboard');await loadNotifs();
+  const p=new URLSearchParams(window.location.search);
+  if(p.get('connected')){toast('✅ '+p.get('connected')+' connected!','success');history.replaceState({},'','/');}
+  if(p.get('error')){toast('❌ Connection failed: '+p.get('error'),'error');history.replaceState({},'','/');}
+  if(p.get('billing')==='success'){toast('✅ Subscription activated!','success');history.replaceState({},'','/');}
+}
+
+async function doLogout(){
+  try{await api('POST','/auth/logout');}catch{}
+  S.user=null;S.accounts=[];showPage('landing');
+}
+
+/* ACCOUNTS */
+async function loadAccounts(){try{S.accounts=await api('GET','/accounts');}catch{S.accounts=[];}}
+
+/* VIEWS */
+const VT={dashboard:'Dashboard',accounts:'Connect Accounts',ai:'AI Generator',scheduler:'Scheduler',posts:'Posts',analytics:'Analytics',media:'Media Library',billing:'Billing',settings:'Settings'};
+async function sv(view){
+  S.view=view;
+  document.querySelectorAll('.sni').forEach(el=>{
+    const label=el.textContent.trim().toLowerCase();
+    const key=VT[view]?.toLowerCase().split(' ')[0]||'';
+    el.classList.toggle('active',label.startsWith(key));
+  });
+  document.getElementById('tbt').textContent=VT[view]||view;
+  const vc=document.getElementById('vc');
+  vc.innerHTML='<div class="ldg"><div class="spin"></div> Loading...</div>';
+  setPB(30);
+  try{
+    switch(view){
+      case'dashboard':await vDash();break;
+      case'accounts':vAccounts();break;
+      case'ai':vAI();break;
+      case'scheduler':await vScheduler();break;
+      case'posts':await vPosts();break;
+      case'analytics':await vAnalytics();break;
+      case'media':await vMedia();break;
+      case'billing':vBilling();break;
+      case'settings':await vSettings();break;
+      default:vc.innerHTML='<div class="empty"><div class="emico">🚧</div><div class="emtit">Coming Soon</div></div>';
+    }
+  }catch(e){vc.innerHTML='<div class="empty"><div class="emico">⚠️</div><div class="emtit">Error loading view</div><div class="emdes">'+esc(e.message)+'</div></div>';}
+  setPB(100);setTimeout(()=>setPB(0),500);
+}
+
+/* HELPERS */
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fmtNum(n){n=Number(n)||0;return n>=1000000?(n/1000000).toFixed(1)+'M':n>=1000?(n/1000).toFixed(1)+'K':String(n);}
+function fmtDate(ts){if(!ts)return'—';const d=new Date(ts*1000);return d.toLocaleDateString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});}
+function platIcon(p){return{instagram:'📸',facebook:'📘',tiktok:'🎵',youtube:'▶️'}[p]||'📱';}
+function platColor(p){return{instagram:'#e1306c',facebook:'#1877f2',tiktok:'#69c9d0',youtube:'#ff0000'}[p]||'#888';}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+function sparkBars(arr){return arr.map((h,i)=>'<div class="spb '+(i===arr.length-1?'hi':'')+'" style="height:'+h+'%"></div>').join('');}
+function emptyHtml(ico,title,extra){return'<div class="empty"><div class="emico">'+ico+'</div><div class="emtit">'+title+'</div>'+(extra?'<div class="emdes">'+extra+'</div>':'')+'</div>';}
+
+/* DASHBOARD */
+async function vDash(){
+  const vc=document.getElementById('vc');
+  let d;try{d=await api('GET','/dashboard');}catch{d={accounts:[],postStats:{},upcoming:[],totalFollowers:0};}
+  const sch=d.postStats?.scheduled||0,pub=d.postStats?.published||0;
+  vc.innerHTML='<div class="sgrid"><div class="sc"><div class="sico bpu">📈</div><div class="sv">'+fmtNum(d.totalFollowers)+'</div><div class="sl">Total Followers</div><div class="sd du">All platforms</div><div class="spark">'+sparkBars([30,45,38,60,55,80,100])+'</div></div><div class="sc"><div class="sico bpc">📅</div><div class="sv">'+sch+'</div><div class="sl">Posts Scheduled</div><div class="sd dn">Queued & ready</div><div class="spark">'+sparkBars([20,30,45,35,55,70,100])+'</div></div><div class="sc"><div class="sico bpg">✅</div><div class="sv">'+pub+'</div><div class="sl">Published</div><div class="sd du">Posts live</div><div class="spark">'+sparkBars([10,25,30,50,60,75,100])+'</div></div><div class="sc"><div class="sico bpa">🔗</div><div class="sv">'+(d.accounts?.length||0)+'</div><div class="sl">Connected Accounts</div><div class="sd '+(d.accounts?.length?'du':'dn')+'">'+(d.accounts?.length?'Active & publishing':'Connect accounts')+'</div></div></div><div class="tcol"><div class="card cp"><div class="ch"><div class="ct">Upcoming Posts</div><button class="btn btn-sm btn-ghost" onclick="sv(\'scheduler\')">Calendar →</button></div>'+(d.upcoming?.length?d.upcoming.map(p=>pItemHtml(p)).join(''):emptyHtml('📅','No posts scheduled','<button class="btn btn-primary btn-sm mt4" onclick="sv(\'ai\')">⚡ Generate Content</button>'))+'</div><div class="card cp"><div class="ch"><div class="ct">Connected Accounts</div><button class="btn btn-sm btn-ghost" onclick="sv(\'accounts\')">Manage →</button></div>'+(d.accounts?.length?d.accounts.map(a=>'<div style="display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--bdr)"><div style="font-size:20px">'+platIcon(a.platform)+'</div><div style="flex:1"><div class="tsm" style="font-weight:600">'+esc(a.account_name||a.handle)+'</div><div class="txs tmut">'+fmtNum(a.followers)+' followers</div></div><div style="display:flex;align-items:center;gap:4px"><div class="stado '+(a.status==='active'?'sda':a.status==='expired'?'sde':'sdr')+'"></div><span class="txs" style="color:'+(a.status==='active'?'var(--grn)':'var(--amb)')+'">'+a.status+'</span></div></div>').join(''):emptyHtml('🔗','No accounts','<button class="btn btn-primary btn-sm mt4" onclick="sv(\'accounts\')">Connect Now</button>'))+'</div></div><div class="card cp mt4"><div class="ch"><div class="ct">⚡ Quick AI Post</div><button class="btn btn-sm btn-ghost" onclick="sv(\'ai\')">Full Console →</button></div><div style="display:flex;gap:9px"><textarea class="fi" id="qAI" rows="2" placeholder="Describe what you want to post..." style="flex:1"></textarea><button class="btn btn-primary" onclick="quickGen()" style="align-self:flex-end;flex-shrink:0;padding:10px 18px">Generate</button></div></div>';
+}
+
+/* ACCOUNTS */
+function vAccounts(){
+  const vc=document.getElementById('vc');
+  const plats=[{id:'instagram',name:'Instagram',icon:'📸',desc:'Connect via Meta Graph API. Supports Business and Creator accounts.'},{id:'facebook',name:'Facebook',icon:'📘',desc:'Connect your Facebook Page to post and track engagement.'},{id:'tiktok',name:'TikTok',icon:'🎵',desc:'Auto-publish short-form video content via TikTok for Developers.'},{id:'youtube',name:'YouTube',icon:'▶️',desc:'Upload and schedule video content via YouTube Data API v3.'}];
+  const conn=S.accounts.reduce((m,a)=>{m[a.platform]=a;return m;},{});
+  let html='<div class="mb6"><div class="slbl">Social Accounts</div><h2 style="font-family:var(--fd);font-size:20px;font-weight:700;margin-bottom:5px">Connect Your Accounts</h2><p class="tmut tsm">Secure OAuth 2.0 connections. Tokens are encrypted and stored safely.</p></div>';
+  if(S.accounts.length){
+    html+='<h3 style="font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:12px">Connected ('+S.accounts.length+')</h3><div class="agrid mb6">';
+    S.accounts.forEach(a=>{html+='<div class="acard"><div class="ach"><div class="aci">'+platIcon(a.platform)+'</div><div class="acst"><div class="stado '+(a.status==='active'?'sda':a.status==='expired'?'sde':'sdr')+'"></div><span style="color:'+(a.status==='active'?'var(--grn)':a.status==='expired'?'var(--amb)':'var(--red)')+'">'+a.status+'</span></div></div><div class="acn">'+esc(a.account_name||'Your Account')+'</div><div class="ach2">@'+esc(a.handle||'')+' · '+a.platform+'</div><div class="acstats"><div><div class="acsv">'+fmtNum(a.followers)+'</div><div class="acsk">Followers</div></div><div><div class="acsv">'+a.status+'</div><div class="acsk">Status</div></div></div><div class="acacts"><button class="btn btn-sm btn-ghost" onclick="window.location.href=\'/auth/'+esc(a.platform)+'/connect\'">Reconnect</button><button class="btn btn-sm btn-danger" onclick="disconnectAcc(\''+a.id+'\',\''+esc(a.platform)+'\')">Disconnect</button></div></div>';});
+    html+='</div>';
+  }
+  html+='<h3 style="font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:12px">Add Platform</h3><div class="cgrid">';
+  plats.forEach(p=>{const a=conn[p.id];html+='<div class="ccard '+(a?'conn':'')+'" onclick="window.location.href=\'/auth/'+p.id+'/connect\'"><div class="cci">'+p.icon+'</div><div class="ccn">'+p.name+'</div><div class="ccd">'+p.desc+'</div>'+(a?'<div class="badge bgr">✓ @'+esc(a.handle||a.account_name)+'</div>':'<button class="btn btn-primary btn-sm">Connect '+p.name+'</button>')+'</div>';});
+  html+='</div><div class="card cp mt6" style="background:rgba(108,99,255,.06);border-color:rgba(108,99,255,.3)"><div style="display:flex;align-items:flex-start;gap:14px"><div style="font-size:26px">ℹ️</div><div><div style="font-family:var(--fd);font-weight:700;margin-bottom:5px">Demo Mode Active</div><p class="tmut tsm" style="line-height:1.6">Clicking "Connect" creates a demo account to explore the full platform. To enable real OAuth, add to <code>.env</code>:<br><code>META_APP_ID</code> · <code>META_APP_SECRET</code> · <code>TIKTOK_CLIENT_KEY</code> · <code>TIKTOK_CLIENT_SECRET</code> · <code>GOOGLE_CLIENT_ID</code> · <code>GOOGLE_CLIENT_SECRET</code></p></div></div></div>';
+  vc.innerHTML=html;
+}
+
+async function disconnectAcc(id,platform){
+  if(!confirm('Disconnect '+platform+'?'))return;
+  try{await api('DELETE','/accounts/'+id);await loadAccounts();vAccounts();toast('Disconnected','success');}
+  catch(e){toast('❌ '+e.message,'error');}
+}
+
+/* AI GENERATOR */
+function vAI(){
+  const vc=document.getElementById('vc');
+  const egs=[{ic:'🚗',tx:'Post 3 luxury car videos per day targeting high-income audiences'},{ic:'👗',tx:'Find trending wedding dress content and repost twice daily'},{ic:'💼',tx:'Create motivational business posts every morning at 8 AM'},{ic:'📱',tx:'Upload my videos and turn them into short-form TikTok content'},{ic:'🏋️',tx:'Daily fitness motivation posts for gym enthusiasts at 6 AM'}];
+  vc.innerHTML='<div class="tcol" style="gap:18px;align-items:start"><div><div class="aic"><div class="aich"><div class="aiwds"><div class="aiwd" style="background:#f43f5e"></div><div class="aiwd" style="background:#f59e0b"></div><div class="aiwd" style="background:#10b981"></div></div><div class="aitb">AI Command Center</div><div class="aibadge">Claude AI</div></div><div class="aicb"><p class="tmut txs mb4">Select platforms:</p><div class="pltog" id="aiPltog">'+['instagram','facebook','tiktok','youtube'].map(p=>'<div class="pt '+(S.aiPlats.includes(p)?'on':'')+'" onclick="togPlat(\''+p+'\',this)">'+platIcon(p)+' '+p.charAt(0).toUpperCase()+p.slice(1)+'</div>').join('')+'</div><p class="tmut txs mb4">Quick prompts:</p><div class="aiegs">'+egs.map(e=>'<div class="aieg" onclick="setPrompt(this,\''+esc(e.tx).replace(/'/g,"&#39;")+'\')" ><span>'+e.ic+'</span>'+esc(e.tx)+'</div>').join('')+'</div><div class="arow"><textarea class="ata" id="aiTA" rows="2" placeholder="Or type your own instruction...">'+esc(S.aiPrompt)+'</textarea><button class="asnd" id="aiSnd" onclick="runAI()">→</button></div><div class="mt4" style="display:flex;gap:7px"><button class="btn btn-outline btn-sm" style="flex:1" onclick="openSched()">📅 Generate & Schedule</button><button class="btn btn-ghost btn-sm" onclick="runTrends()">🔥 Trends</button></div></div></div></div><div><div class="asteps" id="aiSteps">'+stepsHtml('idle')+'</div><div id="aiRes" class="mt4"></div><div id="aiTrends" class="mt4"></div></div></div>';
+}
+
+function stepsHtml(state){
+  const steps=[{n:1,name:'Niche & Goal Analysis',body:'Analyzing your brand niche, audience, and content goals.'},{n:2,name:'Trend Research',body:'Researching trending topics and top-performing hashtags.'},{n:3,name:'Content Generation',body:'Generating captions, hooks, descriptions, and post variations.'},{n:4,name:'Platform Formatting',body:"Formatting content for each platform's specifications."},{n:5,name:'Ready to Schedule',body:'Content is ready. Schedule now or save as drafts.'}];
+  const cur=parseInt(state)||0;
+  return steps.map(s=>{let cls='astep',nc=s.n,sc='sp',st='Pending';if(state==='done'||cur>s.n){cls+=' done';nc='✓';sc='sd2';st='Done';}else if(cur===s.n){cls+=' run';sc='sr';st='Running';}return'<div class="'+cls+'"><div class="asph"><div class="aspn">'+nc+'</div><div class="aspname">'+s.name+'</div><div class="aspst '+sc+'">'+st+'</div></div><div class="aspb">'+s.body+'</div></div>';}).join('');
+}
+
+function togPlat(p,el){const i=S.aiPlats.indexOf(p);if(i>-1){if(S.aiPlats.length>1)S.aiPlats.splice(i,1);}else S.aiPlats.push(p);el.classList.toggle('on',S.aiPlats.includes(p));}
+function setPrompt(el,txt){document.querySelectorAll('.aieg').forEach(e=>e.classList.remove('active'));el.classList.add('active');const ta=document.getElementById('aiTA');if(ta){ta.value=txt;S.aiPrompt=txt;}}
+
+async function runAI(){
+  const prompt=document.getElementById('aiTA')?.value?.trim();
+  if(!prompt){toast('Please enter a prompt','warning');return;}
+  S.aiPrompt=prompt;
+  const btn=document.getElementById('aiSnd');
+  const stEl=document.getElementById('aiSteps');
+  const resEl=document.getElementById('aiRes');
+  btn.disabled=true;btn.textContent='...';resEl.innerHTML='';
+  for(let i=1;i<=5;i++){stEl.innerHTML=stepsHtml(i);await sleep(520);}
+  try{
+    const d=await api('POST','/ai/generate',{prompt,platforms:S.aiPlats});
+    S.aiRes=d.results;stEl.innerHTML=stepsHtml('done');
+    renderAIRes(d.results,resEl);toast('✅ Content generated!','success');
+  }catch(e){stEl.innerHTML=stepsHtml('idle');toast('❌ '+e.message,'error');}
+  btn.disabled=false;btn.textContent='→';
+}
+
+function renderAIRes(results,container){
+  const icons={instagram:'📸',facebook:'📘',tiktok:'🎵',youtube:'▶️'};
+  let html='<h3 style="font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:11px">Generated Content</h3><div class="gres">';
+  for(const[plat,result]of Object.entries(results)){
+    html+='<div class="gcard"><div class="gch"><div class="gpl">'+(icons[plat]||'📱')+' '+plat.charAt(0).toUpperCase()+plat.slice(1)+'</div><div class="gacts"><button class="btn btn-sm btn-success" onclick="saveDraft(\''+plat+'\',0)">Save Draft</button><button class="btn btn-sm btn-primary" onclick="openPostWithContent(\''+plat+'\',0)">Schedule</button></div></div><div>';
+    (result.variations||[]).slice(0,2).forEach((v,i)=>{html+='<div class="gvar '+(i===0?'sel':'')+'" onclick="selVar(this)"><div class="ghook">Hook: '+esc(v.hook||'')+'</div><div class="gcap">'+esc((v.caption||'').slice(0,200))+((v.caption||'').length>200?'...':'')+'</div><div class="tags">'+((v.hashtags||[]).slice(0,8).map(h=>'<span class="tag">'+esc(h)+'</span>').join(''))+'</div><div class="gtm mt4">⏰ Best time: '+(v.best_time||'8:00 AM')+' — '+esc(v.content_tips||'')+'</div></div>';});
+    html+='</div></div>';
+  }
+  html+='</div>';container.innerHTML=html;
+}
+
+function selVar(el){el.closest('.gcard').querySelectorAll('.gvar').forEach(v=>v.classList.remove('sel'));el.classList.add('sel');}
+
+async function saveDraft(platform,idx){
+  if(!S.aiRes?.[platform])return;
+  const v=S.aiRes[platform].variations[idx];
+  try{await api('POST','/posts',{platform,caption:v.caption,hashtags:v.hashtags,ai_prompt:S.aiPrompt});toast('✅ Saved as draft!','success');}
+  catch(e){toast('❌ '+e.message,'error');}
+}
+
+function openPostWithContent(platform,idx){
+  if(!S.aiRes?.[platform]){openM('postModal');return;}
+  const v=S.aiRes[platform].variations[idx];
+  document.getElementById('pmPlat').value=platform;
+  document.getElementById('pmCap').value=v.caption||'';
+  document.getElementById('pmTags').value=(v.hashtags||[]).join(', ');
+  document.getElementById('pmId').value='';
+  document.getElementById('pmTitle').textContent='Schedule Post';
+  fillAccSel(platform);openM('postModal');
+}
+
+async function runTrends(){
+  const el=document.getElementById('aiTrends');
+  el.innerHTML='<div class="ldg"><div class="spin"></div> Researching trends...</div>';
+  try{
+    const d=await api('POST','/ai/trends',{platform:S.aiPlats[0]});
+    el.innerHTML='<div class="card cp mt4"><div class="ch"><div class="ct">🔥 Trending — '+S.aiPlats[0]+'</div></div><div class="tags mb4">'+((d.hashtags||[]).map(h=>'<span class="tag">'+esc(h)+'</span>').join(''))+'</div><div class="mb4"><strong class="tsm">Hot Topics:</strong><br><span class="tmut tsm">'+((d.topics||[]).join(' · '))+'</span></div><div style="background:rgba(108,99,255,.06);border:1px solid rgba(108,99,255,.2);border-radius:8px;padding:11px;font-size:13px;color:var(--tx2)">'+esc(d.insights||'')+'</div></div>';
+  }catch(e){el.innerHTML='<div class="emdes">'+esc(e.message)+'</div>';}
+}
+
+function openSched(){
+  const prompt=document.getElementById('aiTA')?.value?.trim()||S.aiPrompt;
+  if(!prompt){toast('Enter a prompt first','warning');return;}
+  const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);
+  document.getElementById('smStart').value=tomorrow.toISOString().split('T')[0];
+  openM('schedModal');
+}
+
+async function scheduleNow(){
+  const prompt=document.getElementById('aiTA')?.value?.trim()||S.aiPrompt;
+  if(!prompt){toast('Enter a prompt first','warning');return;}
+  const ppd=parseInt(document.getElementById('smPPD').value)||3;
+  const days=parseInt(document.getElementById('smDays').value)||7;
+  const times=document.getElementById('smTimes').value.split(',').map(t=>t.trim()).filter(Boolean);
+  const start=document.getElementById('smStart').value;
+  const btn=document.getElementById('smBtn');
+  btn.disabled=true;btn.textContent='Generating...';
+  try{
+    const d=await api('POST','/ai/generate-and-schedule',{prompt,platforms:S.aiPlats,frequency:{postsPerDay:ppd,times,days},startDate:start||new Date().toISOString()});
+    closeM('schedModal');toast('✅ '+d.postsCreated+' posts scheduled!','success');await sv('scheduler');
+  }catch(e){toast('❌ '+e.message,'error');}
+  btn.disabled=false;btn.textContent='🚀 Generate & Schedule';
+}
+
+async function quickGen(){
+  const prompt=document.getElementById('qAI')?.value?.trim();
+  if(!prompt){toast('Enter a prompt first','warning');return;}
+  S.aiPrompt=prompt;await sv('ai');
+  setTimeout(()=>{const ta=document.getElementById('aiTA');if(ta){ta.value=prompt;runAI();}},100);
+}
+
+/* SCHEDULER */
+async function vScheduler(){
+  const vc=document.getElementById('vc');
+  let posts=[];
+  try{const d=await api('GET','/posts?status=scheduled&limit=200');posts=d.posts||[];}catch{}
+  const yr=S.calDate.getFullYear(),mo=S.calDate.getMonth();
+  const mname=S.calDate.toLocaleString('default',{month:'long'});
+  const firstDay=new Date(yr,mo,1).getDay();
+  const dim=new Date(yr,mo+1,0).getDate();
+  const today=new Date();
+  const byDay={};
+  posts.forEach(p=>{if(!p.scheduled_at)return;const d=new Date(p.scheduled_at*1000);if(d.getFullYear()===yr&&d.getMonth()===mo){const k=d.getDate();byDay[k]=byDay[k]||[];byDay[k].push(p);}});
+  let cells='';
+  for(let i=0;i<firstDay;i++){const pd=new Date(yr,mo,0).getDate()-firstDay+i+1;cells+='<div class="calc om"><div class="caldate">'+pd+'</div></div>';}
+  for(let d=1;d<=dim;d++){
+    const isT=d===today.getDate()&&mo===today.getMonth()&&yr===today.getFullYear();
+    const dp=byDay[d]||[];
+    cells+='<div class="calc '+(isT?'td':'')+'" onclick="calClick('+d+','+mo+','+yr+')"><div class="caldate">'+d+'</div>'+dp.slice(0,3).map(p=>'<div class="calpost cp-'+p.platform+'" title="'+esc((p.caption||'').slice(0,50))+'">'+platIcon(p.platform)+' '+p.platform+'</div>').join('')+(dp.length>3?'<div style="font-size:9px;color:var(--tx2)">+'+(dp.length-3)+'</div>':'')+'</div>';
+  }
+  const rem=(7-((firstDay+dim)%7))%7;
+  for(let i=1;i<=rem;i++)cells+='<div class="calc om"><div class="caldate">'+i+'</div></div>';
+  vc.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px"><div><div class="slbl">Scheduler</div><h2 style="font-family:var(--fd);font-size:20px;font-weight:700">Content Calendar</h2></div><div style="display:flex;gap:7px"><button class="btn btn-ghost btn-sm" onclick="openNewPost()">+ Manual Post</button><button class="btn btn-primary btn-sm" onclick="sv(\'ai\')">⚡ AI Schedule</button></div></div><div class="calw"><div class="calh"><div class="calt">'+mname+' '+yr+'</div><div class="calvt"><button class="caltab active">Month</button></div><div class="caln"><button class="calnb" onclick="calNav(-1)">←</button><button class="calnb" onclick="calNav(0)">Today</button><button class="calnb" onclick="calNav(1)">→</button></div></div><div class="calgrid"><div class="caldn">Sun</div><div class="caldn">Mon</div><div class="caldn">Tue</div><div class="caldn">Wed</div><div class="caldn">Thu</div><div class="caldn">Fri</div><div class="caldn">Sat</div>'+cells+'</div><div class="calf"><div class="calfli"><span class="legd" style="background:#f06292"></span>Instagram</div><div class="calfli"><span class="legd" style="background:#64b5f6"></span>Facebook</div><div class="calfli"><span class="legd" style="background:#80deea"></span>TikTok</div><div class="calfli"><span class="legd" style="background:#ef9a9a"></span>YouTube</div><div style="margin-left:auto;font-size:11px;color:var(--tx2)">'+posts.length+' posts scheduled</div></div></div><div class="card cp mt4"><div class="ch"><div class="ct">Upcoming Queue</div><span class="badge bac">'+posts.length+'</span></div><div class="plist">'+(posts.length?posts.slice(0,8).map(p=>pItemHtml(p)).join(''):emptyHtml('📅','No scheduled posts','<button class="btn btn-primary btn-sm mt4" onclick="sv(\'ai\')">⚡ Generate Content</button>'))+'</div></div>';
+}
+
+function calNav(dir){if(dir===0)S.calDate=new Date();else S.calDate=new Date(S.calDate.getFullYear(),S.calDate.getMonth()+dir,1);vScheduler();}
+function calClick(d,m,y){const dt=new Date(y,m,d);document.getElementById('pmSched').value=dt.toISOString().slice(0,16);openM('postModal');}
+
+/* POSTS */
+async function vPosts(){
+  const vc=document.getElementById('vc');
+  let data;try{data=await api('GET','/posts?limit=100');}catch{data={posts:[],total:0};}
+  S.posts=data.posts||[];
+  vc.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px"><div><div class="slbl">Content</div><h2 style="font-family:var(--fd);font-size:20px;font-weight:700">All Posts</h2></div><button class="btn btn-primary btn-sm" onclick="openNewPost()">+ New Post</button></div><div style="display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap"><button class="btn btn-sm btn-primary" onclick="filterP(\'\')">All ('+data.total+')</button><button class="btn btn-sm btn-ghost" onclick="filterP(\'scheduled\')">Scheduled</button><button class="btn btn-sm btn-ghost" onclick="filterP(\'published\')">Published</button><button class="btn btn-sm btn-ghost" onclick="filterP(\'draft\')">Drafts</button><button class="btn btn-sm btn-ghost" onclick="filterP(\'failed\')">Failed</button></div><div class="plist" id="pList">'+(S.posts.length?S.posts.map(p=>pItemHtml(p)).join(''):emptyHtml('📝','No posts yet','Use the AI generator to create your first batch of posts automatically.<br><button class="btn btn-primary btn-sm mt4" onclick="sv(\'ai\')">⚡ Generate Content</button>'))+'</div>';
+}
+
+async function filterP(status){
+  S.postsFilter=status;
+  const url=status?'/posts?status='+status+'&limit=100':'/posts?limit=100';
+  try{const d=await api('GET',url);S.posts=d.posts||[];const l=document.getElementById('pList');if(l)l.innerHTML=S.posts.length?S.posts.map(p=>pItemHtml(p)).join(''):emptyHtml('📭','No posts','');}catch{}
+}
+
+function pItemHtml(p){
+  const sc={scheduled:'ps-scheduled',published:'ps-published',draft:'ps-draft',failed:'ps-failed',publishing:'ps-publishing'}[p.status]||'ps-draft';
+  const when=p.published_at?fmtDate(p.published_at):p.scheduled_at?fmtDate(p.scheduled_at):'Draft';
+  return'<div class="pitem"><div class="piico">'+platIcon(p.platform)+'</div><div class="picnt"><div class="picap">'+esc((p.caption||'').slice(0,90))+((p.caption||'').length>90?'...':'')+'</div><div class="pimeta"><span>'+p.platform+'</span><span>·</span><span>'+when+'</span>'+(p.error_message?'<span style="color:var(--red)">· '+esc(p.error_message.slice(0,35))+'</span>':'')+'</div></div><div class="pist '+sc+'">'+p.status+'</div><div class="piacts"><button class="btn-icon btn-sm" onclick="editPost(\''+p.id+'\')" style="font-size:12px" title="Edit">✏️</button><button class="btn-icon btn-sm" onclick="delPost(\''+p.id+'\')" style="font-size:12px" title="Delete">🗑</button></div></div>';
+}
+
+function editPost(id){
+  const p=S.posts.find(x=>x.id===id);if(!p)return;
+  document.getElementById('pmId').value=p.id;
+  document.getElementById('pmTitle').textContent='Edit Post';
+  document.getElementById('pmPlat').value=p.platform;
+  document.getElementById('pmCap').value=p.caption||'';
+  try{document.getElementById('pmTags').value=JSON.parse(p.hashtags||'[]').join(', ');}catch{document.getElementById('pmTags').value='';}
+  if(p.scheduled_at)document.getElementById('pmSched').value=new Date(p.scheduled_at*1000).toISOString().slice(0,16);
+  else document.getElementById('pmSched').value='';
+  fillAccSel(p.platform);openM('postModal');
+}
+
+async function delPost(id){
+  if(!confirm('Delete this post?'))return;
+  try{await api('DELETE','/posts/'+id);S.posts=S.posts.filter(p=>p.id!==id);const l=document.getElementById('pList');if(l)l.innerHTML=S.posts.length?S.posts.map(p=>pItemHtml(p)).join(''):emptyHtml('📭','No posts','');toast('Deleted','success');}
+  catch(e){toast('❌ '+e.message,'error');}
+}
+
+async function savePost(){
+  const id=document.getElementById('pmId').value;
+  const platform=document.getElementById('pmPlat').value;
+  const caption=document.getElementById('pmCap').value.trim();
+  const rawTags=document.getElementById('pmTags').value;
+  const hashtags=rawTags.split(',').map(h=>h.trim()).filter(Boolean);
+  const scheduled_at=document.getElementById('pmSched').value;
+  const acc=document.getElementById('pmAcc').value||null;
+  if(!platform||!caption){toast('Platform and caption required','warning');return;}
+  const btn=document.getElementById('pmSaveBtn');btn.disabled=true;btn.textContent='Saving...';
+  try{
+    if(id)await api('PATCH','/posts/'+id,{caption,hashtags,scheduled_at:scheduled_at||null});
+    else await api('POST','/posts',{platform,caption,hashtags,scheduled_at:scheduled_at||null,social_account_id:acc});
+    closeM('postModal');toast('✅ Post saved!','success');
+    if(S.view==='posts')await vPosts();if(S.view==='scheduler')await vScheduler();
+  }catch(e){toast('❌ '+e.message,'error');}
+  btn.disabled=false;btn.textContent='Save Post';
+}
+
+function openNewPost(){
+  document.getElementById('pmId').value='';
+  document.getElementById('pmTitle').textContent='Create Post';
+  document.getElementById('pmCap').value='';
+  document.getElementById('pmTags').value='';
+  document.getElementById('pmSched').value='';
+  fillAccSel('instagram');openM('postModal');
+}
+
+function fillAccSel(platform){
+  const sel=document.getElementById('pmAcc');
+  if(!sel)return;
+  const filtered=S.accounts.filter(a=>a.platform===platform);
+  sel.innerHTML='<option value="">— No account —</option>'+filtered.map(a=>'<option value="'+a.id+'">@'+esc(a.handle||a.account_name||'account')+'</option>').join('');
+}
+
+/* ANALYTICS */
+async function vAnalytics(){
+  const vc=document.getElementById('vc');
+  vc.innerHTML='<div class="ldg"><div class="spin"></div> Fetching analytics...</div>';
+  let d;try{d=await api('GET','/analytics');}catch{d={summary:{},byPlatform:{},recentActivity:[],insights:{}};}
+  const s=d.summary||{};
+  vc.innerHTML='<div class="sgrid"><div class="sc"><div class="sico bpu">👥</div><div class="sv">'+fmtNum(s.totalFollowers||0)+'</div><div class="sl">Total Followers</div><div class="sd du">All platforms</div></div><div class="sc"><div class="sico bpg">✅</div><div class="sv">'+(s.publishedPosts||0)+'</div><div class="sl">Published Posts</div><div class="sd du">All time</div></div><div class="sc"><div class="sico bpc">📅</div><div class="sv">'+(s.scheduledPosts||0)+'</div><div class="sl">Scheduled</div><div class="sd dn">In queue</div></div><div class="sc"><div class="sico bpr">❌</div><div class="sv">'+(s.failedPosts||0)+'</div><div class="sl">Failed</div><div class="sd '+(s.failedPosts?'dd':'dn')+'">'+(s.failedPosts?'Check posts':'All good!')+'</div></div></div><div class="tcol"><div class="card cp"><div class="ch"><div class="ct">Platform Breakdown</div></div>'+( Object.entries(d.byPlatform||{}).length?Object.entries(d.byPlatform).map(([plat,info])=>'<div style="display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--bdr)"><div style="font-size:21px">'+platIcon(plat)+'</div><div style="flex:1"><div class="tsm" style="font-weight:600">'+plat.charAt(0).toUpperCase()+plat.slice(1)+'</div><div class="txs tmut">@'+esc(info.handle||'')+' · '+info.status+'</div></div><div style="text-align:right"><div style="font-family:var(--fd);font-size:17px;font-weight:700">'+fmtNum(info.followers||0)+'</div><div class="txs tmut">followers</div></div></div>').join(''):emptyHtml('🔗','No accounts connected','<button class="btn btn-primary btn-sm mt4" onclick="sv(\'accounts\')">Connect Now</button>'))+'</div><div class="card cp"><div class="ch"><div class="ct">🤖 AI Insights</div></div><div style="display:flex;flex-direction:column;gap:9px">'+((d.insights?.insights||['Connect accounts and post to get AI-powered insights.']).map(i=>'<div style="display:flex;align-items:flex-start;gap:9px;padding:11px;background:var(--sur);border-radius:var(--rsm);font-size:13px"><span>💡</span><span>'+esc(i)+'</span></div>').join(''))+'</div>'+(d.insights?.recommendation?'<div style="background:rgba(108,99,255,.07);border:1px solid rgba(108,99,255,.2);border-radius:8px;padding:12px;margin-top:12px;font-size:13px;color:var(--tx2);line-height:1.6"><strong style="color:var(--tx)">Recommendation:</strong> '+esc(d.insights.recommendation)+'</div>':'')+( d.insights?.predicted_growth?'<div class="badge bgr mt4">'+esc(d.insights.predicted_growth)+'</div>':'')+'</div></div><div class="card cp mt4"><div class="ch"><div class="ct">Recent Activity</div></div><div class="plist">'+((d.recentActivity||[]).slice(0,6).map(p=>pItemHtml(p)).join('')||emptyHtml('📊','No activity yet',''))+'</div></div>';
+}
+
+/* MEDIA */
+async function vMedia(){
+  const vc=document.getElementById('vc');
+  let media=[];try{media=await api('GET','/media');}catch{}
+  vc.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px"><div><div class="slbl">Assets</div><h2 style="font-family:var(--fd);font-size:20px;font-weight:700">Media Library</h2></div><button class="btn btn-primary btn-sm" onclick="document.getElementById(\'mupInput\').click()">+ Upload</button></div><input type="file" id="mupInput" multiple accept="image/*,video/*" style="display:none" onchange="uploadMedia(this)"><div class="upz mb6" id="dropZone" onclick="document.getElementById(\'mupInput\').click()"><div class="upzi">📁</div><div class="upzt">Click to upload or drag & drop files here</div><div class="upzs">Images (JPG, PNG, GIF, WebP) · Videos (MP4, MOV) · Up to 100MB per file</div></div><div id="mgridWrap">'+(media.length?'<div class="mgrid">'+media.map(m=>'<div class="mitem" title="'+esc(m.original_name||m.filename)+'">'+(m.type==='video'?'<video src="'+m.url+'" preload="metadata"></video>':m.url?'<img src="'+m.url+'" alt="'+esc(m.original_name||'')+'" onerror="this.parentNode.innerHTML=\'🖼\'">':'🖼')+'<div class="miovr"><button class="btn btn-sm btn-primary" onclick="cpUrl(\''+m.url+'\')">Copy URL</button></div></div>').join('')+'</div>':emptyHtml('🖼','No media yet','Upload images and videos to use in your posts.'))+'</div>';
+  const dz=document.getElementById('dropZone');
+  if(dz){dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag');});dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');upFiles(e.dataTransfer.files);});}
+}
+
+async function uploadMedia(input){await upFiles(input.files);}
+async function upFiles(files){
+  if(!files?.length)return;
+  const fd=new FormData();
+  for(const f of files)fd.append('files',f);
+  toast('⏳ Uploading...','info');
+  try{const r=await fetch('/api/media/upload',{method:'POST',body:fd,credentials:'same-origin'});const d=await r.json();toast('✅ '+(d.files?.length||0)+' file(s) uploaded','success');await vMedia();}
+  catch{toast('❌ Upload failed','error');}
+}
+function cpUrl(url){navigator.clipboard?.writeText(window.location.origin+url).then(()=>toast('✅ URL copied!','success'));}
+
+/* BILLING */
+function vBilling(){
+  const vc=document.getElementById('vc');
+  const plans=[{id:'starter',name:'Starter',price:'$29',per:'/mo',feats:['3 social accounts','30 AI posts/month','Basic analytics','Content calendar']},{id:'pro',name:'Pro',price:'$79',per:'/mo',feats:['10 social accounts','Unlimited AI posts','Advanced analytics','3 team members'],featured:true},{id:'agency',name:'Agency',price:'$199',per:'/mo',feats:['Unlimited accounts','White-label reports','Client workspaces','15 team members']},{id:'enterprise',name:'Enterprise',price:'Custom',per:'',feats:['Everything in Agency','Dedicated AI model','SSO / SAML','99.99% SLA']}];
+  vc.innerHTML='<div class="mb6"><div class="slbl">Subscription</div><h2 style="font-family:var(--fd);font-size:20px;font-weight:700">Billing & Plans</h2></div><div class="card cp mb6" style="background:rgba(108,99,255,.06);border-color:rgba(108,99,255,.3)"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px"><div><div style="font-family:var(--fd);font-weight:700">Current Plan: <span class="badge bac">'+((S.user?.plan||'free').charAt(0).toUpperCase()+(S.user?.plan||'free').slice(1))+'</span></div><div class="tmut tsm mt4">Upgrade to unlock more features.</div></div><button class="btn btn-ghost btn-sm" onclick="billingPortal()">Manage Subscription</button></div></div><div class="pgrid">'+plans.map(p=>'<div class="prc '+(p.featured?'feat':'')+'">'+( p.featured?'<div class="pbadge">Most Popular</div>':'' )+'<div class="pplan">'+p.name+'</div><div class="pprice">'+p.price+(p.per?'<span>'+p.per+'</span>':'')+'</div><div class="pper">'+(p.id==='enterprise'?'Unlimited everything':p.id==='agency'?'Unlimited accounts':p.id==='pro'?'10 social accounts':'3 social accounts')+'</div><hr class="pdiv"><ul class="pfeats">'+p.feats.map(f=>'<li class="pfeat"><span class="fy">✓</span>'+f+'</li>').join('')+'</ul><button class="btn '+(p.featured?'btn-primary':'btn-outline')+'" style="width:100%" onclick="subscribe(\''+p.id+'\')">'+(p.id==='enterprise'?'Contact Sales':S.user?.plan===p.id?'✓ Current Plan':'Upgrade')+'</button></div>').join('')+'</div><div class="card cp mt6" style="background:rgba(16,185,129,.04);border-color:rgba(16,185,129,.2)"><div style="display:flex;align-items:flex-start;gap:14px"><div style="font-size:26px">💳</div><div><div style="font-family:var(--fd);font-weight:700;margin-bottom:5px">Stripe Integration</div><p class="tmut tsm" style="line-height:1.6">Add <code>STRIPE_SECRET_KEY</code> and <code>STRIPE_PUBLISHABLE_KEY</code> to <code>.env</code> to enable real billing. Webhook endpoint: <code>POST /api/billing/webhook</code></p></div></div></div>';
+}
+
+async function subscribe(plan){
+  if(plan==='enterprise'){toast('📧 Sales team notified!','info');return;}
+  try{const d=await api('POST','/billing/create-checkout',{plan,priceId:'price_'+plan+'_monthly'});if(d.demo){toast('ℹ️ '+d.message,'info',6000);return;}if(d.url)window.location.href=d.url;}
+  catch(e){toast('❌ '+e.message,'error');}
+}
+
+async function billingPortal(){
+  try{const d=await api('POST','/billing/portal');if(d.demo){toast('ℹ️ Add Stripe keys to enable billing portal','info');return;}if(d.url)window.location.href=d.url;}
+  catch(e){toast('❌ '+e.message,'error');}
+}
+
+/* SETTINGS */
+async function vSettings(){
+  const vc=document.getElementById('vc');
+  let user;try{user=await api('GET','/me');}catch{user=S.user||{};}
+  const tzOptions=['UTC','America/New_York','America/Los_Angeles','America/Chicago','Europe/London','Europe/Paris','Asia/Tokyo','Asia/Dubai','Asia/Singapore','Australia/Sydney'];
+  vc.innerHTML='<div class="mb6"><div class="slbl">Configuration</div><h2 style="font-family:var(--fd);font-size:20px;font-weight:700">Settings</h2></div><div class="stsecs"><div class="stsec"><div class="stsech"><div class="stsect">Profile</div></div><div class="stsecb"><div class="tcol"><div class="fg"><label class="fl">Full Name</label><input type="text" class="fi" id="stName" value="'+esc(user.name||'')+'"></div><div class="fg"><label class="fl">Email</label><input type="email" class="fi" value="'+esc(user.email||'')+'" disabled></div></div></div></div><div class="stsec"><div class="stsech"><div class="stsect">AI Brand Profile</div></div><div class="stsecb"><div class="fg"><label class="fl">Brand / Niche</label><input type="text" class="fi" id="stNiche" value="'+esc(user.niche||'')+'" placeholder="Luxury fashion, Tech startup, Fitness..."></div><div class="fg"><label class="fl">Target Audience</label><input type="text" class="fi" id="stAud" value="'+esc(user.target_audience||'')+'" placeholder="Entrepreneurs 25–40, Fashion lovers..."></div><div class="fg"><label class="fl">Posting Goal</label><input type="text" class="fi" id="stGoal" value="'+esc(user.posting_goal||'')+'" placeholder="3 posts/day, grow to 100K followers..."></div><div class="fg"><label class="fl">Timezone</label><select class="fi" id="stTZ">'+tzOptions.map(tz=>'<option value="'+tz+'"'+(user.timezone===tz?' selected':'')+'>'+tz+'</option>').join('')+'</select></div><button class="btn btn-primary" onclick="saveSettings()">Save Changes</button></div></div><div class="stsec"><div class="stsech"><div class="stsect">Appearance</div></div><div class="stsecb"><div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-weight:600;font-size:14px">Theme</div><div class="tmut txs">Toggle between dark and light mode</div></div><button class="btn btn-ghost btn-sm" onclick="toggleTheme()">'+(S.theme==='dark'?'🌙 Dark Mode':'☀️ Light Mode')+'</button></div></div></div><div class="stsec"><div class="stsech"><div class="stsect">API Keys</div></div><div class="stsecb"><p class="tmut tsm" style="line-height:1.6;margin-bottom:12px">Configure in <code>.env</code>. Keys are never sent to the browser.</p><div style="display:flex;flex-direction:column;gap:9px">'+[{label:'Anthropic (Claude AI)',env:'ANTHROPIC_API_KEY',link:'https://console.anthropic.com',desc:'AI content generation & analysis'},{label:'Meta (Instagram & Facebook)',env:'META_APP_ID + META_APP_SECRET',link:'https://developers.facebook.com',desc:'Instagram & Facebook OAuth + posting'},{label:'TikTok',env:'TIKTOK_CLIENT_KEY + TIKTOK_CLIENT_SECRET',link:'https://developers.tiktok.com',desc:'TikTok OAuth & video publishing'},{label:'Google (YouTube)',env:'GOOGLE_CLIENT_ID + GOOGLE_CLIENT_SECRET',link:'https://console.cloud.google.com',desc:'YouTube OAuth & video uploads'},{label:'Stripe',env:'STRIPE_SECRET_KEY + STRIPE_PUBLISHABLE_KEY',link:'https://dashboard.stripe.com',desc:'Subscription billing & payments'}].map(k=>'<div style="display:flex;align-items:center;gap:12px;padding:11px;background:var(--sur);border-radius:var(--rsm);border:1px solid var(--bdr)"><div style="flex:1"><div class="tsm" style="font-weight:600">'+k.label+'</div><div class="txs tmut">'+k.desc+'</div></div><a href="'+k.link+'" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Get Keys →</a></div>').join('')+'</div></div></div><div class="stsec"><div class="stsech"><div class="stsect" style="color:var(--red)">Danger Zone</div></div><div class="stsecb"><div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-weight:600;font-size:14px">Sign Out</div><div class="tmut txs">Sign out on this device</div></div><button class="btn btn-danger btn-sm" onclick="doLogout()">Sign Out</button></div></div></div></div>';
+}
+
+async function saveSettings(){
+  const name=document.getElementById('stName')?.value?.trim();
+  const niche=document.getElementById('stNiche')?.value?.trim();
+  const target_audience=document.getElementById('stAud')?.value?.trim();
+  const posting_goal=document.getElementById('stGoal')?.value?.trim();
+  const timezone=document.getElementById('stTZ')?.value;
+  try{await api('PATCH','/me',{name,niche,target_audience,posting_goal,timezone});if(name){S.user={...S.user,name};document.getElementById('sbNm').textContent=name;}toast('✅ Settings saved!','success');}
+  catch(e){toast('❌ '+e.message,'error');}
+}
+
+/* NOTIFICATIONS */
+async function loadNotifs(){
+  try{
+    const d=await api('GET','/notifications');
+    S.notifs=d.notifications||[];
+    const unread=d.unread||0;
+    const badge=document.getElementById('nbadge');
+    if(badge){badge.textContent=unread;badge.style.display=unread?'flex':'none';}
+    renderNotifs();
+  }catch{}
+}
+
+function renderNotifs(){
+  const list=document.getElementById('nlist');if(!list)return;
+  if(!S.notifs.length){list.innerHTML='<div class="empty" style="padding:30px"><div class="emico" style="font-size:36px">🔔</div><div class="emtit" style="font-size:15px">No notifications</div></div>';return;}
+  list.innerHTML=S.notifs.map(n=>'<div class="nitem '+(n.read?'':'unrd')+'" onclick="markSingle(\''+n.id+'\')"><div class="nav2" style="background:'+(n.type==='post_published'?'rgba(16,185,129,.15)':n.type==='post_failed'?'rgba(244,63,94,.15)':n.type==='account_expired'?'rgba(245,158,11,.15)':'rgba(108,99,255,.15)')+'">'+( n.type==='post_published'?'✅':n.type==='post_failed'?'❌':n.type==='account_expired'?'⚠️':'🏆')+'</div><div><div class="ntit">'+esc(n.title)+'</div><div class="nmsg">'+esc(n.message)+'</div><div class="ntim">'+timeAgo(n.created_at)+'</div></div></div>').join('');
+}
+
+function toggleNotif(){document.getElementById('npanel').classList.toggle('open');loadNotifs();}
+async function markRead(){try{await api('POST','/notifications/read-all');S.notifs.forEach(n=>n.read=1);renderNotifs();const b=document.getElementById('nbadge');if(b)b.style.display='none';}catch{}}
+function markSingle(id){const n=S.notifs.find(x=>x.id===id);if(n)n.read=1;renderNotifs();}
+function timeAgo(ts){if(!ts)return'';const diff=Math.floor(Date.now()/1000-ts);if(diff<60)return'Just now';if(diff<3600)return Math.floor(diff/60)+'m ago';if(diff<86400)return Math.floor(diff/3600)+'h ago';return Math.floor(diff/86400)+'d ago';}
+
+/* MODAL */
+function openM(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
+function closeM(id){document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('click',e=>{if(e.target.classList.contains('moverlay'))closeM(e.target.id);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.moverlay.open').forEach(m=>closeM(m.id));});
+
+/* BOOT */
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
